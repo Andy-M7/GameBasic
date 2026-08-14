@@ -1,0 +1,41 @@
+/* Responsive de Lotería */
+@media (max-width:760px) {
+    html.lot-in-game, html.lot-in-game body { min-height:100dvh; overflow-x:hidden; overflow-y:auto; }
+    html.lot-in-game #gameView { width:100%; overflow:visible; }
+    .lot-shell { padding-left:7px; padding-right:7px; }
+}
+@media (max-width:480px) {
+    :root { --lot-max:100%; }
+    .lot-header { grid-template-columns:36px minmax(0,1fr) auto; min-height:56px; padding-left:7px; padding-right:7px; }
+    .lot-header__back, .lot-header .lot-icon-button { width:34px; height:34px; }
+    .lot-header__profile strong { max-width:68px; }
+    .lot-room-bar { width:calc(100% - 2px); }
+    .lot-current { width:min(calc(100% - 2px),320px); }
+    .lot-board-section { width:min(calc(100% - 2px),326px); }
+    .lot-board { width:clamp(166px,45vw,190px); }
+    .lot-boards[data-layout="parallel"] .lot-board { width:clamp(116px,30vw,136px); }
+    .lot-mode__content { min-height:82px; }
+    .lot-mode__text { font-size:.54rem; }
+    .lot-physical-grid { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
+@media (max-width:370px) {
+    .lot-header__profile span { display:none; }
+    .lot-room-code { max-width:86px; font-size:.68rem; }
+    .lot-icon-button { width:30px; height:30px; min-width:30px; }
+    .lot-board { width:162px; }
+    .lot-boards[data-layout="parallel"] .lot-board { width:112px; }
+    .lot-current__card { width:60px; }
+}
+@media (min-width:761px) {
+    :root { --lot-max:900px; }
+    .lot-game-layout { max-width:760px; margin:0 auto; }
+    .lot-current { width:370px; }
+    .lot-board-section { width:420px; }
+    .lot-board { width:230px; }
+    .lot-boards[data-layout="parallel"] .lot-board { width:185px; }
+    .lot-room-bar { width:450px; }
+}
+@media (prefers-reduced-motion:reduce) {
+    .lot-board-card::before, .lot-card-reflection, .lot-card-marker, .lot-current-card__image, .lot-board { animation:none!important; }
+    .lot-host-popup, .lot-players-popup { transition:none; }
+}

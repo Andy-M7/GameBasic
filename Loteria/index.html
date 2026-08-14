@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Lotería mexicana online de GamesBasic.">
+    <meta name="theme-color" content="#08111f">
+    <title>Lotería · GamesBasic</title>
+    <link rel="stylesheet" href="../Assets/css/base.css">
+    <link rel="stylesheet" href="../Assets/css/components.css">
+    <link rel="stylesheet" href="../Assets/css/modals.css">
+    <link rel="stylesheet" href="../Assets/css/themes.css">
+    <link rel="stylesheet" href="../Assets/css/interface-layouts.css">
+    <link rel="stylesheet" href="../Assets/css/chat.css">
+    <link rel="stylesheet" href="../Assets/css/victories.css">
+    <link rel="stylesheet" href="./css/loteria.css">
+    <link rel="stylesheet" href="./css/loteria-lobby.css">
+    <link rel="stylesheet" href="./css/loteria-game.css">
+    <link rel="stylesheet" href="./css/loteria-responsive.css">
+    <link rel="stylesheet" href="./css/loteria-ux.css">
+    <link rel="stylesheet" href="../Assets/css/card-frames.css">
+</head>
+<body>
+<div id="loteriaApp" class="lot-app">
+    <section id="lotLoading" class="lot-loading" aria-live="polite">
+        <div class="lot-loading__content">
+            <div class="brand lot-loading__brand"><span class="brand__games">Games</span><span class="brand__basic">Basic</span></div>
+            <strong class="lot-loading__title">Lotería</strong>
+            <p id="lotLoadingText" class="lot-loading__text">Preparando juego...</p>
+            <div class="lot-loading__track"><div id="lotLoadingBar" class="lot-loading__bar"></div></div>
+        </div>
+    </section>
+
+    <main id="lotContent" class="lot-content hidden">
+        <header class="lot-header">
+            <div class="lot-header__identity"><strong class="lot-header__title">Lotería</strong><span class="lot-header__subtitle">GamesBasic</span></div>
+            <div class="lot-header__actions">
+                <button id="lotFullscreenButton" class="lot-icon-button" type="button" aria-label="Pantalla completa">⛶</button>
+                <div id="lotProfile" class="lot-header__profile">Jugador</div>
+            </div>
+        </header>
+
+        <section id="lobbyView" class="lot-shell">
+            <div class="lot-lobby__hero">
+                <span class="lot-lobby__icon">🎴</span>
+                <div><h1 class="lot-lobby__title">Lotería mexicana</h1><p class="lot-lobby__description">Crea una mesa o únete con un código.</p></div>
+            </div>
+
+            <section class="lot-panel">
+                <div class="lot-panel__header"><div><h2 class="lot-panel__title">Crear sala</h2><p class="lot-panel__subtitle">Elige cómo se cantarán las cartas.</p></div></div>
+                <div class="lot-mode-grid">
+                    <label class="lot-mode"><input type="radio" name="loteriaMode" value="system" checked><span class="lot-mode__content"><span class="lot-mode__icon">🎲</span><strong class="lot-mode__title">Automático</strong><span class="lot-mode__text">El sistema saca las cartas.</span></span></label>
+                    <label class="lot-mode"><input type="radio" name="loteriaMode" value="physical"><span class="lot-mode__content"><span class="lot-mode__icon">🃏</span><strong class="lot-mode__title">Físico</strong><span class="lot-mode__text">El host marca la carta que salió.</span></span></label>
+                </div>
+                <label class="option-row"><input id="hostWillPlay" class="option-row__input" type="checkbox" checked><span class="option-row__content"><strong class="option-row__title">También quiero jugar</strong><span class="option-row__description">El anfitrión recibe cartilla virtual.</span></span></label>
+                <label class="option-row lot-board-count-option"><span class="option-row__content"><strong class="option-row__title">Cartillas por jugador</strong><span class="option-row__description">Todos usarán la misma cantidad durante esta sala.</span></span><select id="boardsPerPlayerSelect" class="form-input lot-board-count-select"><option value="1" selected>1</option><option value="2">2</option></select></label>
+                <button id="createRoomButton" class="button button--primary button--large lot-full-width" type="button">＋ Crear sala</button>
+            </section>
+
+            <section class="lot-panel">
+                <div class="lot-panel__header"><div><h2 class="lot-panel__title">Unirse</h2><p class="lot-panel__subtitle">Escribe el código de 6 caracteres.</p></div></div>
+                <div class="lot-join"><input id="roomCodeInput" class="form-input lot-room-input" inputmode="text" maxlength="6" placeholder="ABC123" autocomplete="off"><button id="joinRoomButton" class="button button--primary" type="button">Entrar</button></div>
+                <div id="lobbyMessage" class="status-message hidden"></div>
+            </section>
+        </section>
+
+        <section id="gameView" class="lot-shell hidden">
+            <section class="lot-room-bar">
+                <div class="lot-room-id"><span class="lot-room-bar__label">Sala</span><button id="roomCodeButton" class="lot-room-code" type="button" title="Copiar código">------</button></div>
+                <div class="lot-room-actions">
+                    <span id="connectionStatus" class="lot-connection-dot" data-status="offline" aria-label="Sin conexión" title="Sin conexión"></span>
+                    <button id="lotHistoryButton" class="lot-icon-button" type="button" aria-label="Cartas salidas" title="Cartas salidas">☷</button>
+                    <button id="lotVictoriesButton" class="lot-icon-button" type="button" aria-label="Mis victorias" title="Mis victorias">🏆</button>
+                    <button id="lotPlayersToggle" class="lot-icon-button" type="button" aria-label="Jugadores">👥<span id="playerCounter" class="lot-icon-count">1</span></button>
+                    <button id="lotHostToggle" class="lot-icon-button hidden" type="button" aria-label="Controles del anfitrión">⚙️</button>
+                    <button id="leaveRoomButton" class="lot-icon-button lot-icon-button--danger lot-exit-button" type="button" aria-label="Salir de la sala" title="Salir de la sala"><svg class="lot-exit-svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4H5.8A1.8 1.8 0 0 0 4 5.8v12.4A1.8 1.8 0 0 0 5.8 20H10"/><path d="M14 8l4 4-4 4M8 12h10"/></svg></button>
+                </div>
+            </section>
+
+            <div class="lot-game-layout">
+                <section class="lot-stage">
+                    <div class="lot-current lot-current-mobile">
+                        <span class="lot-section-label">Carta actual</span>
+                        <div id="currentCard" class="lot-current__card"><span class="lot-current__empty">🎴</span></div>
+                        <strong id="currentCardName" class="lot-current__name">Esperando carta</strong>
+                    </div>
+
+                    <section id="boardSection" class="lot-board-section lot-board-section-mobile hidden">
+                        <header class="lot-board-header">
+                            <div><span class="lot-section-label">Mi cartilla</span><strong id="markedCounter" class="lot-board-counter">0/16</strong></div>
+                            <div id="boardViewTools" class="lot-board-tools hidden">
+                                <button id="boardLayoutToggle" class="lot-board-tool" type="button" aria-label="Cambiar vista de cartillas" title="Cambiar vista">▦</button>
+                                <div id="boardTabs" class="lot-board-tabs"></div>
+                            </div>
+                            <button id="loteriaButton" class="button button--success hidden" type="button">🏆</button>
+                        </header>
+                        <div id="loteriaBoards" class="lot-boards" data-layout="stacked">
+                            <div id="loteriaBoard" class="lot-board" data-board-id="board-1"></div>
+                            <div id="loteriaBoard2" class="lot-board hidden" data-board-id="board-2"></div>
+                        </div>
+                    </section>
+                </section>
+            </div>
+
+            <section id="hostControls" class="lot-host-popup hidden" aria-label="Control del anfitrión">
+                <button id="lotHostClose" class="lot-popup-close" type="button" aria-label="Cerrar">✕</button>
+                <div id="systemControls" class="lot-host__controls">
+                    <button id="startGameButton" class="lot-host-icon button button--primary" data-icon="▶" type="button" title="Iniciar">▶</button>
+                    <button id="pauseGameButton" class="lot-host-icon button button--secondary" data-icon="⏯" type="button" title="Pausar o continuar">⏯</button>
+                    <button id="nextCardButton" class="lot-host-icon button button--secondary" data-icon="⏭" type="button" title="Siguiente">⏭</button>
+                    <label class="lot-speed-label" title="Velocidad"><span>⏱</span><select id="drawSpeedSelect" class="form-input lot-speed"></select></label>
+                </div>
+                <div id="physicalControls" class="lot-host__physical hidden"><button id="openPhysicalDeck" class="button button--primary" type="button">🃏 Elegir carta</button></div>
+            </section>
+
+            <aside id="lotPlayersPanel" class="lot-players-popup" aria-hidden="true">
+                <header><strong>Jugadores</strong><button id="closePlayersDrawer" class="lot-popup-close" type="button" aria-label="Cerrar">✕</button></header>
+                <div id="playersList" class="lot-players"></div>
+            </aside>
+
+            <section id="roomChatSource" class="lot-source-hidden" data-room-chat-source>
+                <div id="chatMessages" class="lot-chat lot-room-chat"></div>
+                <form id="chatForm" class="lot-chat-form"><input id="chatInput" class="form-input" maxlength="240" placeholder="Mensaje para la sala..."><button class="button button--primary" type="submit" aria-label="Enviar">➤</button></form>
+            </section>
+        </section>
+    </main>
+
+    <div id="modalRoot" class="modal-root"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</div>
+<noscript><div class="noscript-message">Lotería necesita JavaScript.</div></noscript>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script type="module" src="./js/app/LoteriaGame.js"></script>
+</body>
+</html>

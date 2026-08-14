@@ -1,0 +1,5 @@
+.victories-modal .modal__container{width:min(390px,calc(100vw - 20px))}
+.victory-total{display:grid;place-items:center;gap:3px;padding:14px;margin-bottom:8px;border:1px solid var(--gb-border);border-radius:16px;background:var(--gb-panel-soft)}
+.victory-total span{font-size:.62rem;color:var(--gb-muted);text-transform:uppercase;letter-spacing:.08em}.victory-total strong{font-size:2rem;color:#fbbf24;text-shadow:0 2px 0 #92400e,0 0 16px rgba(251,191,36,.35)}
+.victory-game-row,.victory-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 9px;border-radius:11px;background:var(--gb-panel-soft)}
+.victory-game-row{margin-bottom:10px;font-size:.72rem}.victory-subtitle{margin:8px 0 6px;font-size:.72rem}.victory-list{display:grid;gap:5px}.victory-row strong,.victory-row small{display:block}.victory-row strong{font-size:.68rem}.victory-row small{margin-top:2px;color:var(--gb-muted);font-size:.52rem}.victory-row>span{color:#fbbf24;font-size:.62rem;font-weight:800}.victory-empty{margin:12px 0;text-align:center;color:var(--gb-muted);font-size:.68rem}

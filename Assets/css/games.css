@@ -1,0 +1,449 @@
+/* =========================================================
+   GAMESBASIC
+   Archivo: Assets/css/games.css
+
+   Grid de juegos
+   Cards
+   Estado
+   Información
+   ========================================================= */
+
+
+/* =========================================================
+   1. GRID
+   ========================================================= */
+
+.games-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fill,
+            minmax(
+                min(100%, 260px),
+                1fr
+            )
+        );
+
+    gap:
+        14px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   2. CARD
+   ========================================================= */
+
+.game-card {
+    width: 100%;
+
+    overflow: hidden;
+
+    background:
+        var(--gb-panel);
+
+    border:
+        1px solid
+        var(--gb-border);
+
+    border-radius:
+        var(--gb-radius-md);
+
+    box-shadow:
+        var(--gb-shadow-soft);
+
+    transition:
+        transform var(--gb-transition),
+        border-color var(--gb-transition),
+        box-shadow var(--gb-transition);
+}
+
+.game-card:hover {
+    transform:
+        translateY(-3px);
+
+    border-color:
+        var(--gb-border-strong);
+
+    box-shadow:
+        var(--gb-shadow);
+}
+
+.game-card__link {
+    display: flex;
+
+    flex-direction: column;
+
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =========================================================
+   3. PORTADA
+   ========================================================= */
+
+.game-card__cover {
+    position: relative;
+
+    min-height:
+        150px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    padding:
+        14px;
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(59, 130, 246, 0.25),
+            transparent 55%
+        ),
+        linear-gradient(
+            135deg,
+            #14243b,
+            #0b1728
+        );
+}
+
+.game-card__cover::after {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            120deg,
+            transparent 30%,
+            rgba(255, 255, 255, 0.04),
+            transparent 70%
+        );
+}
+
+.game-card__icon {
+    position: relative;
+
+    z-index: 1;
+
+    font-size:
+        clamp(
+            3.8rem,
+            15vw,
+            5.6rem
+        );
+
+    line-height: 1;
+
+    filter:
+        drop-shadow(
+            0 9px 15px
+            rgba(0, 0, 0, 0.22)
+        );
+}
+
+
+/* =========================================================
+   4. IMAGEN DE PORTADA
+   ========================================================= */
+
+.game-card__image {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.game-card__image-overlay {
+    position: absolute;
+
+    inset: 0;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(5, 11, 20, 0.62),
+            rgba(5, 11, 20, 0.04)
+        );
+}
+
+
+/* =========================================================
+   5. ESTADO
+   ========================================================= */
+
+.game-card__status {
+    position: absolute;
+
+    z-index: 2;
+
+    top: 10px;
+    right: 10px;
+
+    padding:
+        4px 8px;
+
+    border-radius:
+        var(--gb-radius-full);
+
+    font-size:
+        0.62rem;
+
+    font-weight:
+        800;
+}
+
+.game-card__status--available {
+    color:
+        #86efac;
+
+    background:
+        rgba(34, 197, 94, 0.16);
+
+    border:
+        1px solid
+        rgba(34, 197, 94, 0.25);
+}
+
+.game-card__status--soon {
+    color:
+        #fde68a;
+
+    background:
+        rgba(245, 158, 11, 0.14);
+
+    border:
+        1px solid
+        rgba(245, 158, 11, 0.24);
+}
+
+.game-card__status--disabled {
+    color:
+        var(--gb-muted);
+
+    background:
+        rgba(148, 163, 184, 0.12);
+
+    border:
+        1px solid
+        var(--gb-border);
+}
+
+
+/* =========================================================
+   6. CONTENIDO
+   ========================================================= */
+
+.game-card__content {
+    flex: 1;
+
+    display: flex;
+
+    flex-direction: column;
+
+    padding:
+        13px;
+}
+
+.game-card__title {
+    margin:
+        0 0 5px;
+
+    color:
+        var(--gb-text);
+
+    font-size:
+        1.07rem;
+}
+
+.game-card__description {
+    margin: 0;
+
+    color:
+        var(--gb-muted);
+
+    font-size:
+        0.76rem;
+
+    line-height:
+        1.45;
+}
+
+
+/* =========================================================
+   7. METADATOS
+   ========================================================= */
+
+.game-card__meta {
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 5px;
+
+    margin:
+        12px 0;
+}
+
+.game-card__meta-item {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 4px;
+
+    padding:
+        5px 7px;
+
+    border-radius:
+        var(--gb-radius-full);
+
+    background:
+        var(--gb-panel-soft);
+
+    color:
+        var(--gb-text-soft);
+
+    font-size:
+        0.64rem;
+}
+
+
+/* =========================================================
+   8. ACCIONES
+   ========================================================= */
+
+.game-card__actions {
+    margin-top: auto;
+
+    padding-top:
+        3px;
+}
+
+.game-card__actions
+.button {
+    width: 100%;
+}
+
+
+/* =========================================================
+   9. CARD DESACTIVADA
+   ========================================================= */
+
+.game-card--disabled {
+    opacity:
+        0.65;
+}
+
+.game-card--disabled:hover {
+    transform: none;
+
+    border-color:
+        var(--gb-border);
+
+    box-shadow:
+        var(--gb-shadow-soft);
+}
+
+.game-card--disabled
+.game-card__link {
+    cursor:
+        default;
+
+    pointer-events:
+        none;
+}
+
+
+/* =========================================================
+   10. CARD DESTACADA
+   ========================================================= */
+
+.game-card--featured {
+    border-color:
+        rgba(59, 130, 246, 0.34);
+}
+
+.game-card--featured
+.game-card__cover {
+
+    background:
+        radial-gradient(
+            circle at top left,
+            rgba(56, 189, 248, 0.28),
+            transparent 50%
+        ),
+        linear-gradient(
+            135deg,
+            #163154,
+            #0a182b
+        );
+}
+
+
+/* =========================================================
+   11. MENSAJE SIN JUEGOS
+   ========================================================= */
+
+.games-empty {
+    grid-column:
+        1 / -1;
+
+    padding:
+        30px 15px;
+
+    text-align:
+        center;
+
+    color:
+        var(--gb-muted);
+
+    border:
+        1px dashed
+        var(--gb-border-strong);
+
+    border-radius:
+        var(--gb-radius-md);
+}
+
+.games-empty__icon {
+    margin-bottom:
+        8px;
+
+    font-size:
+        2.4rem;
+}
+
+.games-empty__title {
+    margin:
+        0 0 4px;
+
+    color:
+        var(--gb-text);
+
+    font-size:
+        1rem;
+}
+
+.games-empty__description {
+    margin: 0;
+
+    font-size:
+        0.74rem;
+}

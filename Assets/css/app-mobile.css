@@ -1,0 +1,83 @@
+/* GamesBasic mobile app shell */
+:root { --app-max: 520px; --app-bar: 62px; }
+html, body { min-height: 100%; }
+body { overscroll-behavior-y: none; }
+.app-content { min-height: 100dvh; padding-bottom: env(safe-area-inset-bottom); }
+.main-header {
+    position: sticky; top: 0; z-index: 900;
+    width: 100%; min-height: var(--app-bar);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 8px max(12px, env(safe-area-inset-left));
+    border-bottom: 1px solid var(--gb-border);
+    background: color-mix(in srgb, var(--gb-panel) 92%, transparent);
+    backdrop-filter: blur(16px);
+}
+.main-header > .brand { font-size: 1.03rem; min-width: 0; }
+.app-header-actions { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+.app-icon-button {
+    width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 auto;
+    padding: 0; border: 1px solid rgba(148,163,184,.2); border-radius: 12px;
+    color: inherit; background: color-mix(in srgb,var(--gb-panel-soft) 72%,transparent); font-size: 1rem;
+}
+.header-profile { min-width: 0; }
+.profile-mini { min-height: 38px !important; padding: 3px 6px !important; border-radius: 12px !important; }
+.profile-mini__info { min-width: 0; }
+.profile-mini__name { max-width: 115px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.main-content { width: min(100%, var(--app-max)); margin: 0 auto; padding: 12px 12px 88px; }
+#homeView { width: 100%; }
+.home-hero {
+    margin: 2px 0 14px; padding: 14px;
+    border: 1px solid var(--gb-border); border-radius: 20px;
+    background: linear-gradient(145deg, color-mix(in srgb,var(--gb-primary) 12%,transparent), color-mix(in srgb,var(--gb-panel) 82%,transparent));
+}
+.home-hero__eyebrow { display: block; margin-bottom: 3px; color: var(--gb-primary); font-size: .67rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.home-hero__title { margin: 0; font-size: clamp(1.35rem, 6vw, 1.9rem); line-height: 1.05; }
+.home-hero__description { margin: 6px 0 0; max-width: 36ch; font-size: .82rem; line-height: 1.45; opacity: .72; }
+.games-section { width: 100%; }
+.section-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 2px 8px; }
+.section-title { margin: 0; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.section-counter { font-size: .68rem; opacity: .64; }
+.games-grid { display: grid !important; grid-template-columns: 1fr !important; gap: 10px !important; }
+.game-card {
+    overflow: hidden; border-radius: 20px !important;
+    border: 1px solid var(--gb-border) !important;
+    background: color-mix(in srgb,var(--gb-panel) 88%,transparent) !important;
+    box-shadow: 0 10px 28px rgba(0,0,0,.18) !important;
+}
+.game-card__link { display: grid !important; grid-template-columns: 84px minmax(0,1fr); min-height: 124px; text-decoration: none; }
+.game-card__cover { min-height: 124px !important; height: 100% !important; border-radius: 0 !important; }
+.game-card__icon { font-size: 2.25rem !important; }
+.game-card__status { top: 7px !important; left: 7px !important; right: auto !important; padding: 3px 6px !important; font-size: .55rem !important; }
+.game-card__content { min-width: 0; padding: 11px 11px 10px !important; display: flex; flex-direction: column; }
+.game-card__title { margin: 0 !important; font-size: 1rem !important; }
+.game-card__description { margin: 4px 0 7px !important; font-size: .72rem !important; line-height: 1.35 !important; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.game-card__meta { display: flex !important; flex-wrap: wrap; gap: 4px !important; margin: auto 0 7px !important; }
+.game-card__meta-item { padding: 3px 6px !important; border-radius: 999px !important; font-size: .58rem !important; background: var(--gb-panel-soft); }
+.game-card__actions { margin: 0 !important; }
+.game-card__actions .button { min-height: 32px; width: 100%; padding: 6px 9px; border-radius: 10px; font-size: .7rem; }
+.main-footer { display: none !important; }
+.app-bottom-nav {
+    position: fixed; z-index: 850; left: 50%; bottom: max(10px, env(safe-area-inset-bottom)); transform: translateX(-50%);
+    width: min(calc(100% - 24px), 380px); min-height: 52px; display: grid; grid-template-columns: repeat(3,1fr); gap: 4px;
+    padding: 5px; border: 1px solid var(--gb-border); border-radius: 18px;
+    background: color-mix(in srgb,var(--gb-panel) 94%,transparent); backdrop-filter: blur(16px); box-shadow: 0 12px 32px rgba(0,0,0,.34);
+}
+.app-nav-button { display: grid; place-items: center; gap: 1px; padding: 4px; border: 0; border-radius: 13px; color: var(--gb-text-soft); background: transparent; font-size: .62rem; }
+.app-nav-button__icon { font-size: 1rem; line-height: 1; }
+.app-nav-button.is-active { color: var(--gb-text); background: color-mix(in srgb,var(--gb-primary) 28%,transparent); }
+.modal__heading { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.modal__icon { width: 34px; height: 34px; display: grid; place-items: center; flex: 0 0 auto; border-radius: 11px; background: rgba(59,130,246,.14); }
+.app-setting-row { grid-template-columns: 34px minmax(0,1fr) auto !important; }
+.app-setting-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(51,65,85,.42); }
+.app-setting-select { margin-top: 10px; }
+@media (min-width: 700px) {
+    :root { --app-max: 760px; }
+    .games-grid { grid-template-columns: repeat(2, minmax(0,1fr)) !important; }
+    .game-card__link { grid-template-columns: 105px minmax(0,1fr); min-height: 145px; }
+    .game-card__cover { min-height: 145px !important; }
+    .app-bottom-nav { display: none; }
+    .main-content { padding-bottom: 28px; }
+    .main-footer { display: flex !important; }
+}
+.app-nav-chat-icon { width:22px; height:17px; display:grid; place-items:center; position:relative; border-radius:9px; color:#17a665; background:#fff; font-size:.55rem; font-weight:900; letter-spacing:-1px; }
+.app-nav-chat-icon::after { content:""; position:absolute; left:4px; bottom:-3px; width:7px; height:7px; background:#fff; clip-path:polygon(0 0,100% 0,0 100%); }

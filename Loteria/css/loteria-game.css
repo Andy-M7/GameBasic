@@ -1,0 +1,74 @@
+/* Juego compacto estilo app */
+.lot-room-bar { width:min(100%,430px); min-height:44px; margin:0 auto 7px; display:flex; align-items:center; justify-content:space-between; gap:7px; padding:5px 7px; border:1px solid var(--gb-border); border-radius:14px; background:color-mix(in srgb,var(--gb-panel) 82%,transparent); }
+.lot-room-id { display:flex; align-items:center; gap:5px; min-width:0; }
+.lot-room-bar__label { color:color-mix(in srgb,var(--gb-primary) 72%,var(--gb-text)); font-size:.5rem; text-transform:uppercase; letter-spacing:.08em; }
+.lot-room-code { max-width:105px; overflow:hidden; text-overflow:ellipsis; padding:0; border:0; color:var(--gb-text); background:transparent; font-weight:900; letter-spacing:.08em; white-space:nowrap; }
+.lot-room-actions { display:flex; align-items:center; justify-content:flex-end; gap:4px; margin-left:auto; }
+.lot-icon-button { position:relative; width:32px; height:32px; min-width:32px; border-radius:9px; font-size:.78rem; }
+.lot-icon-button--danger { background:rgba(239,68,68,.82); border-color:rgba(248,113,113,.32); }
+.lot-icon-count { position:absolute; right:2px; bottom:1px; min-width:11px; height:11px; display:grid; place-items:center; border-radius:99px; background:var(--gb-panel); font-size:.44rem; font-weight:800; }
+.lot-connection-dot { width:9px; height:9px; flex:0 0 auto; border-radius:50%; background:#64748b; box-shadow:0 0 7px rgba(100,116,139,.5); }
+.lot-connection-dot[data-status="online"] { background:#22c55e; box-shadow:0 0 8px rgba(34,197,94,.75); }
+.lot-connection-dot[data-status="reconnecting"] { background:#f59e0b; box-shadow:0 0 8px rgba(245,158,11,.75); }
+.lot-connection-dot[data-status="offline"] { background:#ef4444; box-shadow:0 0 8px rgba(239,68,68,.55); }
+.lot-game-layout { width:100%; }
+.lot-stage { width:100%; display:flex; flex-direction:column; align-items:center; gap:6px; }
+.lot-current { width:min(calc(100% - 4px),340px); padding:6px; text-align:center; border:1px solid var(--gb-border); border-radius:16px; background:color-mix(in srgb,var(--gb-panel) 78%,transparent); }
+.lot-current__card { width:clamp(64px,17vw,78px); aspect-ratio:var(--lot-card-ratio); display:grid; place-items:center; margin:3px auto; overflow:hidden; border:1px solid var(--gb-border); border-radius:10px; background:var(--gb-bg-soft); }
+.lot-current__empty { font-size:1.1rem; opacity:.35; }
+.lot-current-card__image { width:100%!important; height:100%!important; display:block; border-radius:8px; }
+.lot-current-card__image.is-changing { animation:lotCurrentReveal .34s cubic-bezier(.2,.8,.2,1); }
+.lot-current__name { display:block; margin-top:1px; font-size:.72rem; }
+.lot-board-section { width:min(calc(100% - 4px),350px); padding:6px; border:1px solid var(--gb-border); border-radius:16px; background:color-mix(in srgb,var(--gb-panel) 78%,transparent); }
+.lot-board-header { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:5px; margin-bottom:4px; }
+.lot-board-counter { display:block; margin-top:1px; font-size:.68rem; }
+#loteriaButton { width:32px; height:32px; min-height:32px; padding:0; border-radius:9px; font-size:.72rem; }
+.lot-board-tools { display:flex; align-items:center; gap:4px; }
+.lot-board-tool, .lot-board-tab { width:28px; height:28px; display:grid; place-items:center; padding:0; border:1px solid rgba(148,163,184,.17); border-radius:8px; color:var(--gb-text-soft); background:var(--gb-panel-soft); font-size:.62rem; font-weight:800; transition:transform .16s ease,background .16s ease,border-color .16s ease; }
+.lot-board-tool:active, .lot-board-tab:active { transform:scale(.92); }
+.lot-board-tabs { display:flex; gap:3px; }
+.lot-board-tab.is-active { color:#fff; border-color:rgba(96,165,250,.55); background:rgba(37,99,235,.6); }
+.lot-boards { width:100%; display:grid; justify-content:center; gap:5px; }
+.lot-boards[data-layout="stacked"], .lot-boards[data-layout="single"] { grid-template-columns:auto; }
+.lot-boards[data-layout="parallel"] { grid-template-columns:repeat(2,auto); align-items:start; }
+.lot-board { width:clamp(174px,47vw,204px); display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:2px; margin:2px auto; transform-origin:center top; }
+.lot-board.is-board-entering { animation:lotBoardSwapIn .26s cubic-bezier(.2,.8,.2,1); }
+.lot-boards[data-layout="parallel"] .lot-board { width:clamp(122px,32vw,146px); gap:1px; }
+.lot-board-card { position:relative; width:100%; aspect-ratio:var(--lot-card-ratio); display:block; overflow:hidden; padding:1px; border:0; border-radius:5px; isolation:isolate; background:linear-gradient(135deg,#fde68a,#67e8f9,#c084fc,#f9a8d4,#fde68a); box-shadow:0 2px 6px rgba(0,0,0,.23); touch-action:manipulation; -webkit-tap-highlight-color:transparent; transition:transform .16s ease,filter .16s ease,box-shadow .18s ease; animation:lotCardEnter .22s ease both; animation-delay:calc(var(--card-order,0) * 12ms); }
+.lot-board-card::before { content:""; position:absolute; inset:-60%; z-index:0; pointer-events:none; background:conic-gradient(from 0deg,transparent,rgba(103,232,249,.7),rgba(192,132,252,.7),rgba(249,168,212,.67),rgba(253,230,138,.72),transparent); animation:lotPremiumRotate 10s linear infinite; }
+.lot-board-card__image { position:relative; z-index:1; width:100%; height:100%; display:block; border-radius:4px; pointer-events:none; }
+.lot-card-reflection { position:absolute; z-index:4; top:-18%; bottom:-18%; left:-62%; width:42%; pointer-events:none; opacity:.72; transform:skewX(-17deg); mix-blend-mode:screen; background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),rgba(255,255,255,.72),rgba(255,255,255,.14),transparent); filter:blur(.15px); animation:lotCardReflection var(--frame-shine-speed,4.6s) ease-in-out infinite; }
+.lot-board-card.is-available { box-shadow:0 0 0 1.5px rgba(56,189,248,.72),0 0 8px rgba(56,189,248,.25); }
+.lot-board-card.is-marked { box-shadow:0 0 0 2px rgba(250,204,21,.94),0 0 10px rgba(250,204,21,.58),0 0 17px rgba(192,132,252,.25); }
+.lot-board-card.is-denied { animation:lotCardDenied .3s ease; }
+.lot-board-card.is-announced-now { animation:lotCardAnnounced .5s ease; }
+.lot-board-card.is-marking { animation:lotCardMark .32s cubic-bezier(.2,.85,.2,1); }
+.lot-board-card.is-already-marked { animation:lotCardConfirm .2s ease; }
+.lot-card-marker { position:absolute; z-index:6; left:50%; top:50%; width:48%; aspect-ratio:462/581; opacity:0; transform:translate(-50%,-64%) scale(1.15); pointer-events:none; background-repeat:no-repeat; filter:drop-shadow(0 2px 3px rgba(0,0,0,.45)); will-change:transform,opacity; }
+.lot-card-marker.is-visible { opacity:1; transform:translate(-50%,-50%) scale(1); animation:lotMarkerDrop .28s cubic-bezier(.2,.9,.3,1.2); }
+.lot-host__controls, .lot-host__physical { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:5px; }
+.lot-host-icon { width:36px; height:36px; min-width:36px; padding:0; border-radius:9px; font-size:.9rem; }
+.lot-speed-label { display:flex; align-items:center; gap:3px; }
+.lot-speed { width:64px; min-height:36px; padding:4px; }
+.lot-physical-grid { width:min(100%,430px); display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:3px; margin:0 auto; }
+.lot-board-count-option { align-items:center; }
+.lot-board-count-select { width:68px; min-height:36px; }
+
+@keyframes lotPremiumRotate { to { transform:rotate(360deg); } }
+@keyframes lotCardReflection { 0%,52%{left:-62%;opacity:.12} 72%{opacity:.88} 82%,100%{left:132%;opacity:.1} }
+@keyframes lotMarkerDrop { 0%{opacity:0;transform:translate(-50%,-70%) scale(1.35) rotate(-5deg)} 70%{opacity:1;transform:translate(-50%,-47%) scale(.94) rotate(2deg)} 100%{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)} }
+@keyframes lotCardEnter { from{opacity:0;transform:translateY(5px) scale(.97)} to{opacity:1;transform:none} }
+@keyframes lotBoardSwapIn { from{opacity:.25;transform:translateY(6px) scale(.985)} to{opacity:1;transform:none} }
+@keyframes lotCurrentReveal { 0%{opacity:0;transform:translateY(-7px) scale(.9);filter:brightness(1.3)} 70%{transform:translateY(1px) scale(1.035)} 100%{opacity:1;transform:none;filter:none} }
+@keyframes lotCardDenied { 0%,100%{transform:none;filter:none} 24%{transform:translateX(-2px) rotate(-1deg);filter:saturate(.7)} 52%{transform:translateX(2px) rotate(1deg)} 76%{transform:translateX(-1px)} }
+@keyframes lotCardAnnounced { 0%{transform:none} 38%{transform:translateY(-2px) scale(1.035);filter:brightness(1.18)} 100%{transform:none;filter:none} }
+@keyframes lotCardMark { 0%{transform:scale(1)} 45%{transform:scale(.94)} 78%{transform:scale(1.025)} 100%{transform:scale(1)} }
+@keyframes lotCardConfirm { 50%{filter:brightness(1.18)} }
+
+/* Modal LOTERÍA y lista de cartas */
+.lot-loteria-modal .modal__container{border-color:rgba(251,191,36,.45);box-shadow:0 0 0 1px rgba(251,191,36,.14),0 24px 70px rgba(0,0,0,.58)}
+.lot-loteria-callout{text-align:center;padding:10px 4px 4px}.lot-loteria-callout p{max-width:34ch;margin:10px auto 0;color:var(--gb-text-soft);font-size:.72rem;line-height:1.45}
+.lot-loteria-gold{font-size:clamp(2.1rem,10vw,3.4rem);font-weight:1000;letter-spacing:.03em;color:#ffe66d;background:linear-gradient(#fff7b2 0%,#ffd43b 34%,#f59e0b 62%,#92400e 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 3px 0 rgba(120,53,15,.75),0 0 16px rgba(251,191,36,.48),0 0 30px rgba(245,158,11,.2);animation:lotGoldPulse 1.6s ease-in-out infinite}
+.lot-history-modal .modal__container{width:min(360px,calc(100vw - 20px))}.lot-history-list{display:grid;gap:4px;max-height:58dvh;overflow:auto}.lot-history-row{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:center;gap:7px;padding:7px 8px;border-radius:10px;background:var(--gb-panel-soft)}.lot-history-row strong{text-align:center;color:var(--gb-primary);font-size:.68rem}.lot-history-row span{font-size:.68rem}
+@keyframes lotGoldPulse{50%{filter:brightness(1.18);transform:scale(1.025)}}
+@media(prefers-reduced-motion:reduce){.lot-loteria-gold,.lot-board-card,.lot-card-reflection,.lot-card-marker,.lot-current-card__image,.lot-board{animation:none!important}}

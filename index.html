@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="GamesBasic - Juegos simples para jugar con amigos y familia.">
+    <meta name="theme-color" content="#08111f">
+    <title>GamesBasic</title>
+    <link rel="stylesheet" href="./Assets/css/base.css">
+    <link rel="stylesheet" href="./Assets/css/layout.css">
+    <link rel="stylesheet" href="./Assets/css/components.css">
+    <link rel="stylesheet" href="./Assets/css/profile.css">
+    <link rel="stylesheet" href="./Assets/css/games.css">
+    <link rel="stylesheet" href="./Assets/css/modals.css">
+    <link rel="stylesheet" href="./Assets/css/themes.css">
+    <link rel="stylesheet" href="./Assets/css/interface-layouts.css">
+    <link rel="stylesheet" href="./Assets/css/responsive.css">
+    <link rel="stylesheet" href="./Assets/css/app-mobile.css">
+    <link rel="stylesheet" href="./Assets/css/chat.css">
+    <link rel="stylesheet" href="./Assets/css/market.css">
+    <link rel="stylesheet" href="./Assets/css/card-frames.css">
+    <link rel="stylesheet" href="./Assets/css/victories.css">
+</head>
+<body>
+<div id="app" class="app" data-app="gamesbasic">
+    <section id="loadingScreen" class="loading-screen" aria-live="polite">
+        <div class="loading-screen__content">
+            <div class="brand brand--loading"><span class="brand__games">Games</span><span class="brand__basic">Basic</span></div>
+            <p id="loadingText" class="loading-screen__text">Preparando GamesBasic...</p>
+            <div class="loading-progress"><div id="loadingProgressBar" class="loading-progress__bar"></div></div>
+        </div>
+    </section>
+
+    <main id="appContent" class="app-content hidden">
+        <header id="mainHeader" class="main-header">
+            <a href="./" class="brand" aria-label="GamesBasic"><span class="brand__games">Games</span><span class="brand__basic">Basic</span></a>
+            <div class="app-header-actions">
+                <button id="victoriesButton" class="app-icon-button" type="button" aria-label="Mis victorias" title="Mis victorias">🏆</button>
+                <button id="fullscreenButton" class="app-icon-button" type="button" aria-label="Pantalla completa">⛶</button>
+                <div id="headerProfile" class="header-profile"></div>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <section id="profileView" class="view hidden"></section>
+            <section id="homeView" class="view hidden">
+                <div class="home-hero">
+                    <span class="home-hero__eyebrow">GamesBasic</span>
+                    <h1 class="home-hero__title">Juega en compañía</h1>
+                    <p class="home-hero__description">Juegos simples para compartir desde el móvil, en casa o por Internet.</p>
+                </div>
+                <section class="games-section" aria-labelledby="gamesTitle">
+                    <div class="section-header">
+                        <h2 id="gamesTitle" class="section-title">Juegos</h2>
+                        <span id="gamesCounter" class="section-counter">0 juegos</span>
+                    </div>
+                    <div id="gamesGrid" class="games-grid"></div>
+                </section>
+            </section>
+        </div>
+        <footer class="main-footer"><span>GamesBasic</span><span>Juegos simples · diversión compartida</span></footer>
+    </main>
+
+    <nav class="app-bottom-nav" aria-label="Navegación principal">
+        <button id="navGamesButton" class="app-nav-button is-active" type="button"><span class="app-nav-button__icon">🎮</span><span>Juegos</span></button>
+        <button id="navChatButton" class="app-nav-button" type="button"><span class="app-nav-button__icon"><span class="app-nav-chat-icon">•••</span></span><span>Chat</span></button>
+        <button id="navMarketButton" class="app-nav-button" type="button"><span class="app-nav-button__icon">🛍️</span><span>Market</span></button>
+    </nav>
+
+    <aside id="profilePanel" class="side-panel hidden" aria-hidden="true">
+        <div id="profilePanelOverlay" class="side-panel__overlay"></div>
+        <div id="profilePanelContent" class="side-panel__content"></div>
+    </aside>
+    <div id="modalRoot" class="modal-root"></div>
+    <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+</div>
+<noscript><div class="noscript-message">GamesBasic necesita JavaScript para funcionar.</div></noscript>
+<script src="https://unpkg.com/peerjs@1.5.5/dist/peerjs.min.js"></script>
+<script type="module" src="./config/index.js"></script>
+</body>
+</html>

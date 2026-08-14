@@ -1,0 +1,31 @@
+/* Marcos cosméticos reutilizables para cartas. El reflejo real de Lotería vive en .lot-card-reflection. */
+.gb-frame-classic,.gb-frame-gold,.gb-frame-silver,.gb-frame-neon-blue,.gb-frame-neon-pink,.gb-frame-rainbow,.gb-frame-crystal,.gb-frame-fire,.gb-frame-ice,.gb-frame-galaxy,.gb-frame-emerald,.gb-frame-carbon {
+    --frame-a:#f8fafc;--frame-b:#94a3b8;--frame-glow:rgba(148,163,184,.35);--frame-shine-speed:5.4s;
+    background:linear-gradient(135deg,var(--frame-a),var(--frame-b),var(--frame-a))!important;
+    box-shadow:0 0 0 1px var(--frame-glow),0 4px 12px rgba(0,0,0,.26)!important;
+}
+.gb-frame-classic { --frame-shine-speed:6.4s; }
+.gb-frame-gold { --frame-a:#fff2a3;--frame-b:#d69300;--frame-glow:rgba(251,191,36,.72);--frame-shine-speed:3.8s; }
+.gb-frame-silver { --frame-a:#fff;--frame-b:#7c8da3;--frame-glow:rgba(203,213,225,.62);--frame-shine-speed:4s; }
+.gb-frame-neon-blue { --frame-a:#7dd3fc;--frame-b:#2563eb;--frame-glow:rgba(56,189,248,.86);--frame-shine-speed:3.25s; }
+.gb-frame-neon-pink { --frame-a:#f9a8d4;--frame-b:#db2777;--frame-glow:rgba(244,114,182,.84);--frame-shine-speed:3.25s; }
+.gb-frame-emerald { --frame-a:#86efac;--frame-b:#047857;--frame-glow:rgba(52,211,153,.76);--frame-shine-speed:4.2s; }
+.gb-frame-carbon { --frame-a:#64748b;--frame-b:#111827;--frame-glow:rgba(148,163,184,.44);--frame-shine-speed:5s;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px),linear-gradient(135deg,var(--frame-a),var(--frame-b))!important; }
+.gb-frame-rainbow { --frame-glow:rgba(217,70,239,.7);--frame-shine-speed:2.9s;background:linear-gradient(120deg,#fb7185,#facc15,#4ade80,#22d3ee,#818cf8,#e879f9,#fb7185)!important;background-size:240% 240%!important;animation:gbFrameFlow 5s linear infinite; }
+.gb-frame-crystal { --frame-a:#dbeafe;--frame-b:#60a5fa;--frame-glow:rgba(191,219,254,.9);--frame-shine-speed:2.8s;background-image:linear-gradient(120deg,rgba(255,255,255,.75),transparent 28%),linear-gradient(135deg,#e0f2fe,#60a5fa,#c4b5fd)!important; }
+.gb-frame-fire { --frame-glow:rgba(249,115,22,.86);--frame-shine-speed:2.7s;background:linear-gradient(145deg,#fde047,#f97316,#dc2626,#f97316,#fde047)!important;background-size:220% 220%!important;animation:gbFrameFlow 3.5s ease-in-out infinite; }
+.gb-frame-ice { --frame-glow:rgba(34,211,238,.86);--frame-shine-speed:3s;background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 2px,transparent 2px 8px),linear-gradient(145deg,#e0f2fe,#22d3ee,#3b82f6)!important; }
+.gb-frame-galaxy { --frame-glow:rgba(168,85,247,.86);--frame-shine-speed:3.3s;background-image:radial-gradient(circle at 20% 25%,#fff 0 1px,transparent 2px),radial-gradient(circle at 70% 60%,#fff 0 1px,transparent 2px),linear-gradient(135deg,#111827,#312e81,#7e22ce,#0f172a)!important;background-size:28px 28px,38px 38px,100% 100%!important; }
+
+/* Reflectividad en la previsualización de Market. */
+.market-card-demo::after { content:"";position:absolute;top:-25%;bottom:-25%;left:-70%;width:38%;z-index:4;pointer-events:none;transform:skewX(-16deg);mix-blend-mode:screen;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),rgba(255,255,255,.72),rgba(255,255,255,.1),transparent);animation:gbFrameShine var(--frame-shine-speed,4.8s) ease-in-out infinite; }
+@keyframes gbFrameShine { 0%,55%{left:-70%;opacity:.15} 76%{opacity:.95} 82%,100%{left:140%;opacity:.12} }
+@keyframes gbFrameFlow { 0%{background-position:0% 50%} 100%{background-position:200% 50%} }
+
+/* Preview reforzado: cada marco se distingue aun a escala pequeña. */
+.market-card-demo[class*="gb-frame-"] { border:2px solid color-mix(in srgb,var(--frame-a) 75%,#fff 25%); }
+.market-card-demo[class*="gb-frame-"]::before { content:"";position:absolute;inset:2px;z-index:3;pointer-events:none;border-radius:9px;border:2px solid color-mix(in srgb,var(--frame-b) 76%,transparent);box-shadow:inset 0 0 8px var(--frame-glow),0 0 10px var(--frame-glow); }
+.market-card-demo.gb-frame-carbon::before { border-style:dashed; }
+.market-card-demo.gb-frame-crystal::before,.market-card-demo.gb-frame-ice::before { clip-path:polygon(8% 0,92% 0,100% 8%,100% 92%,92% 100%,8% 100%,0 92%,0 8%); }
+.market-card-demo.gb-frame-galaxy::before { border-color:#a855f7; }
+@media(prefers-reduced-motion:reduce){.gb-frame-rainbow,.gb-frame-fire,.market-card-demo::after{animation:none!important}}

@@ -1,0 +1,26 @@
+/* Tres densidades responsive globales; classic conserva V1 */
+html[data-ui-layout="compact"] { --gb-ui-gap:6px; --gb-ui-radius:12px; --gb-ui-scale:.92; }
+html[data-ui-layout="classic"] { --gb-ui-gap:9px; --gb-ui-radius:16px; --gb-ui-scale:1; }
+html[data-ui-layout="comfortable"] { --gb-ui-gap:13px; --gb-ui-radius:20px; --gb-ui-scale:1.06; }
+html[data-ui-layout] .main-content { gap:var(--gb-ui-gap,9px); }
+html[data-ui-layout] .game-card, html[data-ui-layout] .lot-panel { border-radius:var(--gb-ui-radius,16px); }
+html[data-ui-layout="compact"] .home-hero { padding-block:9px; }
+html[data-ui-layout="compact"] .games-grid { gap:7px; }
+html[data-ui-layout="compact"] .game-card { padding:8px; }
+html[data-ui-layout="comfortable"] .main-content { width:min(100%,1040px); margin-inline:auto; }
+html[data-ui-layout="comfortable"] .games-grid { gap:14px; }
+@media (max-width:480px) {
+    html[data-ui-layout="compact"] .main-content { padding-inline:7px; }
+    html[data-ui-layout="classic"] .main-content { padding-inline:10px; }
+    html[data-ui-layout="comfortable"] .main-content { padding-inline:13px; }
+    html[data-ui-layout="compact"] .app-bottom-nav { min-height:54px; }
+    html[data-ui-layout="comfortable"] .app-bottom-nav { min-height:64px; }
+}
+/* Lotería usa la misma preferencia sin romper su layout interno */
+html[data-ui-layout="compact"] .lot-shell{padding-left:6px;padding-right:6px}.lot-shell{--lot-density:1}html[data-ui-layout="compact"] .lot-current,html[data-ui-layout="compact"] .lot-board-section{padding:4px}.lot-current,.lot-board-section{transition:width .15s ease}
+html[data-ui-layout="compact"] .lot-board{width:clamp(158px,43vw,184px)}
+html[data-ui-layout="classic"] .lot-board{width:clamp(174px,47vw,204px)}
+html[data-ui-layout="comfortable"] .lot-board{width:clamp(190px,52vw,232px)}
+html[data-ui-layout="compact"] .lot-boards[data-layout="parallel"] .lot-board{width:clamp(108px,29vw,128px)}
+html[data-ui-layout="classic"] .lot-boards[data-layout="parallel"] .lot-board{width:clamp(122px,32vw,146px)}
+html[data-ui-layout="comfortable"] .lot-boards[data-layout="parallel"] .lot-board{width:clamp(138px,36vw,166px)}

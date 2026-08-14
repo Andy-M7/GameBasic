@@ -1,0 +1,37 @@
+/* GamesBasic: temas. dark = apariencia estable V1 */
+html[data-theme="dark"] {
+    color-scheme:dark;
+    --gb-bg:#08111f; --gb-bg-soft:#0d1726; --gb-panel:#111c2d; --gb-panel-soft:#172438; --gb-panel-hover:#1d2d45;
+    --gb-border:rgba(148,163,184,.16); --gb-border-strong:rgba(148,163,184,.30);
+    --gb-text:#f8fafc; --gb-text-soft:#cbd5e1; --gb-muted:#94a3b8;
+    --gb-primary:#3b82f6; --gb-primary-dark:#2563eb; --gb-success:#22c55e; --gb-warning:#f59e0b; --gb-danger:#ef4444; --gb-coin:#fbbf24;
+    --gb-shadow-soft:0 8px 24px rgba(0,0,0,.18); --gb-shadow:0 16px 40px rgba(0,0,0,.28);
+}
+html[data-theme="neon"] {
+    color-scheme:dark;
+    --gb-bg:#080616; --gb-bg-soft:#100b24; --gb-panel:#17112d; --gb-panel-soft:#21173d; --gb-panel-hover:#2c2050;
+    --gb-border:rgba(192,132,252,.22); --gb-border-strong:rgba(34,211,238,.38);
+    --gb-text:#fff7ff; --gb-text-soft:#e9d5ff; --gb-muted:#c4b5fd;
+    --gb-primary:#a855f7; --gb-primary-dark:#7e22ce; --gb-success:#2dd4bf; --gb-warning:#fbbf24; --gb-danger:#fb7185; --gb-coin:#facc15;
+    --gb-shadow-soft:0 8px 24px rgba(76,29,149,.18); --gb-shadow:0 16px 42px rgba(88,28,135,.3);
+}
+html[data-theme="light"] {
+    color-scheme:light;
+    --gb-bg:#eef2f7; --gb-bg-soft:#f8fafc; --gb-panel:#ffffff; --gb-panel-soft:#f1f5f9; --gb-panel-hover:#e6edf5;
+    --gb-border:rgba(15,23,42,.10); --gb-border-strong:rgba(15,23,42,.20);
+    --gb-text:#0f172a; --gb-text-soft:#334155; --gb-muted:#64748b;
+    --gb-primary:#2563eb; --gb-primary-dark:#1d4ed8; --gb-success:#15803d; --gb-warning:#b45309; --gb-danger:#dc2626; --gb-coin:#b45309;
+    --gb-shadow-soft:0 8px 22px rgba(15,23,42,.08); --gb-shadow:0 16px 38px rgba(15,23,42,.12);
+}
+body { color:var(--gb-text); background:var(--gb-bg); }
+.main-header,.lot-header { color:var(--gb-text); }
+.modal__container,.side-panel__content,.game-card,.lot-panel,.lot-current,.lot-board-section { color:var(--gb-text); }
+.form-input,select,textarea { color:var(--gb-text); background:var(--gb-panel-soft); border-color:var(--gb-border); }
+.form-input::placeholder,textarea::placeholder { color:var(--gb-muted); opacity:.85; }
+html[data-theme="light"] body { background:radial-gradient(circle at top left,rgba(37,99,235,.07),transparent 28rem),var(--gb-bg); }
+html[data-theme="light"] .main-header, html[data-theme="light"] .lot-header { background:rgba(248,250,252,.92); }
+html[data-theme="light"] .gb-chat-panel, html[data-theme="light"] .lot-host-popup, html[data-theme="light"] .lot-players-popup { background:rgba(255,255,255,.99); color:#0f172a; }
+html[data-theme="light"] .gb-personal-bubble, html[data-theme="light"] .lot-chat-bubble { color:#0f172a; background:#e2e8f0; }
+html[data-theme="light"] .gb-personal-row.is-mine .gb-personal-bubble { color:#fff; background:#15803d; }
+html[data-theme="neon"] body { background:radial-gradient(circle at 15% 0,rgba(168,85,247,.16),transparent 28rem),radial-gradient(circle at 90% 20%,rgba(34,211,238,.08),transparent 25rem),var(--gb-bg); }
+html[data-theme="neon"] .button--primary { box-shadow:0 0 16px rgba(168,85,247,.26); }

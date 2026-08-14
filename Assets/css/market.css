@@ -1,0 +1,20 @@
+/* GamesBasic Market */
+.market-modal .modal__container { width:min(460px,calc(100vw - 20px)); }
+.market-wallet { display:flex;align-items:center;justify-content:flex-end;gap:5px;margin-bottom:8px;font-size:.8rem; }
+.market-tabs { display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px;padding:4px;border-radius:13px;background:var(--gb-panel-soft); }
+.market-tabs--three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.market-tab { min-height:34px;padding:5px;border:0;border-radius:10px;color:var(--gb-muted);background:transparent;font-size:.62rem;font-weight:800; }
+.market-tab.is-active { color:var(--gb-text);background:color-mix(in srgb,var(--gb-primary) 28%,transparent); }
+.market-grid { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;max-height:58dvh;overflow-y:auto; }
+.market-item { min-width:0;display:grid;gap:4px;padding:8px;border:1px solid var(--gb-border);border-radius:14px;color:var(--gb-text);background:var(--gb-panel-soft);text-align:left; }
+.market-item.is-selected { border-color:var(--gb-success);box-shadow:0 0 0 1px color-mix(in srgb,var(--gb-success) 30%,transparent); }
+.market-item__preview { position:relative;height:92px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:color-mix(in srgb,var(--gb-primary) 10%,var(--gb-bg-soft)); }
+.market-item strong { overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem; }
+.market-item > span:last-child { font-size:.57rem;opacity:.75; }
+.market-character { width:66px;height:82px;background-image:url("../img/characters.webp");background-repeat:no-repeat;background-size:var(--char-size-x,500%) var(--char-size-y,600%);background-position:var(--char-x) var(--char-y);filter:drop-shadow(0 4px 5px rgba(0,0,0,.28)); }
+.market-card-demo { position:relative;width:64px;height:86px;display:grid;place-items:center;overflow:hidden;padding:7px;border-radius:12px;isolation:isolate;box-shadow:0 6px 16px rgba(0,0,0,.28); }
+.market-card-demo > span { position:relative;z-index:2;width:100%;height:100%;border-radius:7px;background:linear-gradient(160deg,#f8fafc,#cbd5e1 52%,#64748b);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28); }
+.market-profile-demo { position:relative;width:70px;height:70px;display:grid;place-items:center;border-radius:50%;background:var(--gb-panel);font-size:2rem;isolation:isolate; }
+.market-profile-demo__avatar,.market-profile-demo--none > span { position:relative;z-index:1; }
+.market-profile-demo--none { border:1px dashed var(--gb-border); }
+@media (max-width:380px) { .market-grid{gap:5px}.market-item__preview{height:80px}.market-tabs--three{gap:3px}.market-tab{font-size:.55rem} }

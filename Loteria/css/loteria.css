@@ -1,0 +1,42 @@
+/* Base de Lotería */
+:root { --lot-max: 520px; --lot-card-ratio: 76 / 165; }
+html, body { min-height: 100%; }
+body { margin: 0; background: var(--gb-bg, #08111f); }
+.lot-app { min-height: 100dvh; color: var(--gb-text, #f8fafc); }
+.lot-content { min-height: 100dvh; }
+.lot-shell { width: min(100%, var(--lot-max)); margin: 0 auto; padding: 10px 10px 86px; }
+.lot-loading { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; background: var(--gb-bg,#08111f); }
+.lot-loading__content { width: min(300px, calc(100vw - 40px)); text-align: center; }
+.lot-loading__brand { justify-content: center; margin-bottom: 8px; }
+.lot-loading__title { display: block; margin-bottom: 6px; font-size: 1.25rem; }
+.lot-loading__text { margin: 0 0 10px; opacity: .7; font-size: .78rem; }
+.lot-loading__track { height: 6px; overflow: hidden; border-radius: 999px; background: rgba(148,163,184,.16); }
+.lot-loading__bar { width: 0; height: 100%; border-radius: inherit; background: linear-gradient(90deg,#2563eb,#60a5fa); transition: width .2s ease; }
+.lot-header {
+    position: sticky; top: 0; z-index: 1200; min-height: 62px;
+    display: grid; grid-template-columns: 40px minmax(0,1fr) auto; align-items: center; gap: 8px;
+    padding: calc(8px + env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));
+    border-bottom: 1px solid var(--gb-border); background: color-mix(in srgb,var(--gb-panel) 94%,transparent); backdrop-filter: blur(16px);
+}
+.lot-header__back, .lot-icon-button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(148,163,184,.19); border-radius: 12px; color: inherit; background: color-mix(in srgb,var(--gb-panel-soft) 72%,transparent); text-decoration: none; }
+.lot-header__identity { min-width: 0; }
+.lot-header__title { display: block; font-size: .98rem; line-height: 1.1; }
+.lot-header__subtitle { display: block; margin-top: 2px; font-size: .56rem; opacity: .58; }
+.lot-header__actions { display: flex; align-items: center; justify-content: flex-end; gap: 6px; min-width: 0; }
+.lot-header__profile { display: flex; align-items: center; gap: 5px; min-width: 0; font-size: .72rem; }
+.lot-header__profile strong { max-width: 100px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lot-header__profile span { white-space: nowrap; opacity: .82; }
+.lot-panel { padding: 12px; border: 1px solid var(--gb-border); border-radius: 18px; background: color-mix(in srgb,var(--gb-panel) 78%,transparent); }
+.lot-panel + .lot-panel { margin-top: 10px; }
+.lot-panel__header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 9px; }
+.lot-panel__title { margin: 0; font-size: .9rem; }
+.lot-panel__subtitle { margin: 2px 0 0; font-size: .66rem; line-height: 1.4; opacity: .62; }
+.lot-section-label { display: block; color: color-mix(in srgb,var(--gb-primary) 70%,var(--gb-text)); font-size: .58rem; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+.lot-full-width { width: 100%; }
+.lot-source-hidden { display: none !important; }
+
+/* V1.3 beta2: cabecera compacta y salida vectorial. */
+.lot-header { grid-template-columns:minmax(0,1fr) auto; }
+.lot-header__identity { justify-self:start; }
+.lot-exit-svg { width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round; }
+.lot-exit-button { color:#fff; }

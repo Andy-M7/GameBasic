@@ -1,0 +1,480 @@
+/* =========================================================
+   GAMESBASIC
+   Archivo: Assets/css/responsive.css
+
+   Móvil
+   Tablet
+   Escritorio
+   Pantallas pequeñas
+   ========================================================= */
+
+
+/* =========================================================
+   1. MÓVILES
+   ========================================================= */
+
+@media (max-width: 599px) {
+
+    :root {
+        --gb-header-height: 64px;
+    }
+
+
+    .main-header {
+
+        gap: 7px;
+
+        padding-left:
+            9px;
+
+        padding-right:
+            9px;
+    }
+
+
+    .main-header > .brand {
+
+        max-width:
+            46vw;
+
+        font-size:
+            1.18rem;
+    }
+
+
+    .header-profile {
+
+        max-width:
+            50vw;
+    }
+
+
+    .profile-mini {
+
+        max-width:
+            100%;
+
+        gap: 6px;
+
+        padding:
+            4px 5px;
+    }
+
+
+    .profile-mini__name {
+
+        max-width:
+            100px;
+
+        font-size:
+            0.76rem;
+    }
+
+
+    .profile-mini__coins {
+
+        font-size:
+            0.64rem;
+    }
+
+
+    .profile-mini
+    .avatar,
+
+    .profile-mini
+    .avatar-placeholder {
+
+        width:
+            39px;
+
+        height:
+            39px;
+    }
+
+
+    .main-content {
+
+        padding:
+
+            20px
+            9px;
+    }
+
+
+    .home-hero {
+
+        margin-bottom:
+            22px;
+    }
+
+
+    .games-grid {
+
+        grid-template-columns:
+            1fr;
+
+        gap:
+            11px;
+    }
+
+
+    .game-card__cover {
+
+        min-height:
+            140px;
+    }
+
+
+    .game-card__content {
+
+        padding:
+            12px;
+    }
+
+
+    .side-panel__content {
+
+        width:
+            min(
+                92vw,
+                390px
+            );
+    }
+
+
+    .modal__container {
+
+        max-height:
+            calc(
+                100vh - 18px
+            );
+
+        border-radius:
+            14px;
+    }
+
+
+    .modal__footer {
+
+        display:
+            grid;
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+
+    .modal__footer--vertical {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .modal__footer
+    .button {
+
+        width:
+            100%;
+    }
+
+
+    .main-footer {
+
+        flex-direction:
+            column;
+
+        gap:
+            3px;
+    }
+
+
+    .main-footer
+    span + span::before {
+
+        display:
+            none;
+    }
+
+}
+
+
+/* =========================================================
+   2. MÓVILES MUY ESTRECHOS
+   ========================================================= */
+
+@media (max-width: 350px) {
+
+    .main-header > .brand {
+
+        max-width:
+            42vw;
+
+        font-size:
+            1.05rem;
+    }
+
+
+    .profile-mini__name {
+
+        max-width:
+            70px;
+    }
+
+
+    .profile-mini__coins {
+
+        font-size:
+            0.60rem;
+    }
+
+
+    .home-hero__title {
+
+        font-size:
+            1.55rem;
+    }
+
+
+    .game-card__meta {
+
+        gap:
+            4px;
+    }
+
+
+    .game-card__meta-item {
+
+        padding:
+            4px 6px;
+
+        font-size:
+            0.60rem;
+    }
+
+
+    .profile-summary {
+
+        grid-template-columns:
+            1fr;
+    }
+
+
+    .modal {
+
+        padding:
+            6px;
+    }
+
+}
+
+
+/* =========================================================
+   3. TABLETS
+   ========================================================= */
+
+@media
+(min-width: 600px)
+and
+(max-width: 899px) {
+
+    .main-content {
+
+        padding-top:
+            30px;
+    }
+
+
+    .games-grid {
+
+        grid-template-columns:
+            repeat(
+                2,
+                minmax(0, 1fr)
+            );
+    }
+
+
+    .game-card__cover {
+
+        min-height:
+            160px;
+    }
+
+
+    #profileView {
+
+        max-width:
+            520px;
+    }
+
+}
+
+
+/* =========================================================
+   4. ESCRITORIO
+   ========================================================= */
+
+@media (min-width: 900px) {
+
+    .main-header {
+
+        padding-left:
+            28px;
+
+        padding-right:
+            28px;
+    }
+
+
+    .main-content {
+
+        padding-top:
+            40px;
+    }
+
+
+    .games-grid {
+
+        grid-template-columns:
+            repeat(
+                auto-fill,
+                minmax(
+                    280px,
+                    1fr
+                )
+            );
+    }
+
+
+    .game-card__cover {
+
+        min-height:
+            175px;
+    }
+
+
+    .profile-create {
+
+        padding:
+            30px;
+    }
+
+}
+
+
+/* =========================================================
+   5. ESCRITORIO GRANDE
+   ========================================================= */
+
+@media (min-width: 1300px) {
+
+    .games-grid {
+
+        grid-template-columns:
+            repeat(
+                4,
+                minmax(
+                    0,
+                    1fr
+                )
+            );
+    }
+
+}
+
+
+/* =========================================================
+   6. ALTURA BAJA
+   ========================================================= */
+
+@media (max-height: 600px) {
+
+    .loading-screen {
+
+        align-items:
+            start;
+
+        overflow-y:
+            auto;
+    }
+
+
+    .loading-screen__content {
+
+        margin:
+            auto;
+    }
+
+
+    .modal__container {
+
+        max-height:
+            calc(
+                100vh - 12px
+            );
+    }
+
+}
+
+
+/* =========================================================
+   7. HOVER REAL
+
+   Evita depender de hover en pantallas táctiles.
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .game-card:hover {
+
+        transform:
+            translateY(-3px);
+    }
+
+
+    .profile-mini:hover {
+
+        background:
+            var(--gb-panel-soft);
+
+        border-color:
+            var(--gb-border);
+    }
+
+}
+
+
+/* =========================================================
+   8. DISPOSITIVOS TÁCTILES
+   ========================================================= */
+
+@media (pointer: coarse) {
+
+    .button {
+
+        min-height:
+            45px;
+    }
+
+
+    .profile-menu__item {
+
+        min-height:
+            50px;
+    }
+
+
+    .modal__close {
+
+        width:
+            40px;
+
+        height:
+            40px;
+    }
+
+}
